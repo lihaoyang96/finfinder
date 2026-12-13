@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "finfinder/client_profile.schema.json",
+  "title": "ClientProfile",
+  "description": "Built by the agent from conversation. No SIN, account numbers, card numbers or credentials, ever.",
+  "type": "object",
+  "required": ["province", "banking_style", "chequing_balance", "savings_balance", "has_direct_deposit", "existing_institutions"],
+  "properties": {
+    "province": {"type": "string", "enum": ["AB", "BC", "MB", "NB", "NL", "NS", "NT", "NU", "ON", "PE", "QC", "SK", "YT"]},
+    "age_band": {"type": "string", "enum": ["13-17", "18-24", "25-34", "35-49", "50-64", "65+"], "default": "25-34"},
+    "residency_status": {"type": "string", "enum": ["citizen", "permanent_resident", "newcomer_under_5y", "international_student", "temporary_worker"], "default": "citizen"},
+    "is_student": {"type": "boolean", "default": false},
+
+    "banking_style": {"type": "string", "enum": ["rate_chaser", "free_banking", "all_in_one"], "description": "Inferred from conversation, confirmed with client."},
+    "max_institutions": {"type": "integer", "minimum": 1, "maximum": 5, "default": 3, "description": "Forced to 1 for all_in_one."},
+    "preferred_institution": {"type": ["string", "null"], "description": "institution_id the client wants to anchor on (all_in_one)."},
+
+    "has_direct_deposit": {"type": "boolean", "description": "Can route payroll / recurring deposits to a new account."},
+    "monthly_direct_deposit": {"type": "number", "minimum": 0, "default": 0},
+    "income_band": {"type": "string", "enum": ["<30k", "30-60k", "60-100k", "100-150k", "150k+", "undisclosed"], "default": "undisclosed"},
+
+    "chequing_balance": {"type": "number", "minimum": 0, "description": "Typical everyday balance, CAD."},
+    "savings_balance": {"type": "number", "minimum": 0, "description": "Cash savings / emergency fund to place, CAD."},
+    "monthly_savings_contribution": {"type": "number", "minimum": 0, "default": 0},
+    "investable_assets": {"type": "number", "minimum": 0, "default": 0, "description": "Amount to put in an investing account."},
+    "investing_style": {"type": "string", "enum": ["none", "diy", "robo", "advisor"], "default": "none"},
+    "registered_intent": {
+      "type": "array",
+      "items": {"type": "string", "enum": ["TFSA", "RRSP", "FHSA", "RESP"]},
+      "default": []
+    },
+
+    "needs": {
+      "type": "object",
+      "properties": {
+        "branch_access": {"type": "boolean", "default": false},
+        "cash_deposits": {"type": "boolean", "default": false},
+        "usd_account": {"type": "boolean", "default": false},
+        "paper_cheques": {"type": "boolean", "default": false},
+        "monthly_transactions": {"type": "integer", "minimum": 0, "default": 25},
+        "monthly_etransfers": {"type": "integer", "minimum": 0, "default": 5}
+      },
+      "additionalProperties": false
+    },
+
+    "existing_institutions": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "institution_ids the client has been with recently. Drives new-client-only eligibility."
+    },
+
+    "notes": {"type": "string", "description": "Free text the agent wants to remember (no sensitive identifiers)."}
+  },
+  "additionalProperties": false
+}

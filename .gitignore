@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.pyc
+db/finfinder.db
+.venv/
+.claude/settings.local.json
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/

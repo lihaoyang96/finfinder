@@ -1,0 +1,28 @@
+{
+  // Use the project's conda env for running, debugging, testing and notebooks.
+  "python.defaultInterpreterPath": "C:\Users\User\anaconda3\envs\finfinder\python.exe",
+  "python.envFile": "${workspaceFolder}/.env",
+
+  // New terminals open already inside the finfinder env (cmd.exe; no PowerShell policy change needed).
+  "terminal.integrated.profiles.windows": {
+    "FinFinder (conda)": {
+      "path": "C:\Windows\System32\cmd.exe",
+      "args": ["/K", "C:\Users\User\anaconda3\Scripts\activate.bat", "finfinder"]
+    }
+  },
+  "terminal.integrated.defaultProfile.windows": "FinFinder (conda)",
+  "python.terminal.activateEnvironment": false,
+
+  // Tests
+  "python.testing.pytestEnabled": true,
+  "python.testing.unittestEnabled": false,
+  "python.testing.pytestArgs": ["tests"],
+
+  // Lint/format with Ruff
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.formatOnSave": false
+  },
+  "python.analysis.extraPaths": ["src"],
+  "files.exclude": { "**/__pycache__": true }
+}

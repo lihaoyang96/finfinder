@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "finfinder/recommendation.schema.json",
+  "title": "Recommendation",
+  "description": "Produced by build_bundles. The LLM explains it; it never changes the numbers.",
+  "type": "object",
+  "required": ["session_id", "created_at", "profile_snapshot", "bundles", "disclaimer"],
+  "properties": {
+    "session_id": {"type": "string"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "profile_snapshot": {"$ref": "client_profile.schema.json"},
+    "bundles": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["bundle_id", "label", "style", "items", "total_value_12m", "institutions"],
+        "properties": {
+          "bundle_id": {"type": "string"},
+          "label": {"type": "string", "description": "e.g. 'Max value', 'Simplest free setup', 'All at one bank'"},
+          "style": {"type": "string", "enum": ["rate_chaser", "free_banking", "all_in_one"]},
+          "is_primary": {"type": "boolean"},
+          "institutions": {"type": "array", "items": {"type": "string"}},
+          "total_value_12m": {"type": "number"},
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["role", "product_id", "assigned_balance", "value_12m", "breakdown"],
+              "properties": {
+                "role": {"type": "string", "enum": ["chequing", "emergency_savings", "investing"]},
+                "product_id": {"type": "string"},
+                "offer_id": {"type": ["string", "null"]},
+                "assigned_balance": {"type": "number"},
+                "value_12m": {"type": "number"},
+                "breakdown": {
+                  "type": "object",
+                  "properties": {
+                    "interest_promo": {"type": "number"},
+                    "interest_regular": {"type": "number"},
+                    "bonus": {"type": "number"},
+                    "cashback": {"type": "number"},
+                    "fees": {"type": "number"},
+                    "effort_penalty": {"type": "number"}
+                  }
+                },
+                "conditions_to_meet": {"type": "array", "items": {"type": "string"}},
+                "blocked_bonuses": {"type": "array", "items": {"type": "string"}, "description": "Bonuses the client would get if they met a condition they currently can't."},
+                "offer_ends_on": {"type": ["string", "null"]},
+                "next_action_date": {"type": ["string", "null"], "description": "For rate chasers: when the promo ends and money should move."},
+                "protection": {"type": "string"},
+                "source_url": {"type": "string"},
+                "as_of": {"type": "string"},
+                "warnings": {"type": "array", "items": {"type": "string"}}
+              }
+            }
+          }
+        }
+      }
+    },
+    "disclaimer": {"type": "string"}
+  }
+}

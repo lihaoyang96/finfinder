@@ -1,0 +1,295 @@
+{
+  "as_of": "2026-12-05",
+  "_readme": "Collected 2026-12-05 from comparison sites, NOT from bank sites. Every offer is aggregator_unverified or conflicting_sources: confirm each on the institution's own page before showing it to real clients. Rates are annual %.",
+  "institutions": [
+    {"institution_id": "bmo", "name": "BMO", "group": "bmo", "type": "big6", "protection": "CDIC", "has_branches": true, "provinces": []},
+    {"institution_id": "rbc", "name": "RBC", "group": "rbc", "type": "big6", "protection": "CDIC", "has_branches": true, "provinces": []},
+    {"institution_id": "td", "name": "TD", "group": "td", "type": "big6", "protection": "CDIC", "has_branches": true, "provinces": []},
+    {"institution_id": "td_direct", "name": "TD Direct Investing / TD Easy Trade", "group": "td", "type": "brokerage", "protection": "CIPF", "has_branches": false, "provinces": []},
+    {"institution_id": "scotiabank", "name": "Scotiabank", "group": "scotiabank", "type": "big6", "protection": "CDIC", "has_branches": true, "provinces": []},
+    {"institution_id": "tangerine", "name": "Tangerine", "group": "scotiabank", "type": "online_bank", "protection": "CDIC", "has_branches": false, "provinces": []},
+    {"institution_id": "cibc", "name": "CIBC", "group": "cibc", "type": "big6", "protection": "CDIC", "has_branches": true, "provinces": []},
+    {"institution_id": "simplii", "name": "Simplii Financial", "group": "cibc", "type": "online_bank", "protection": "CDIC", "has_branches": false, "provinces": []},
+    {"institution_id": "national_bank", "name": "National Bank", "group": "national_bank", "type": "big6", "protection": "CDIC", "has_branches": true, "provinces": []},
+    {"institution_id": "eq_bank", "name": "EQ Bank", "group": "eq_bank", "type": "online_bank", "protection": "CDIC", "has_branches": false, "provinces": []},
+    {"institution_id": "oaken", "name": "Oaken Financial", "group": "oaken", "type": "online_bank", "protection": "CDIC", "has_branches": false, "provinces": []},
+    {"institution_id": "neo", "name": "Neo Financial", "group": "neo", "type": "fintech", "protection": "CDIC_via_partner", "has_branches": false, "provinces": []},
+    {"institution_id": "koho", "name": "KOHO", "group": "koho", "type": "fintech", "protection": "CDIC_via_partner", "has_branches": false, "provinces": []},
+    {"institution_id": "wealthsimple", "name": "Wealthsimple", "group": "wealthsimple", "type": "fintech", "protection": "CDIC_via_partner", "has_branches": false, "provinces": []},
+    {"institution_id": "wealthsimple_invest", "name": "Wealthsimple Investing", "group": "wealthsimple", "type": "brokerage", "protection": "CIPF", "has_branches": false, "provinces": []},
+    {"institution_id": "questrade", "name": "Questrade", "group": "questrade", "type": "brokerage", "protection": "CIPF", "has_branches": false, "provinces": []},
+    {"institution_id": "qtrade", "name": "Qtrade Direct Investing", "group": "qtrade", "type": "brokerage", "protection": "CIPF", "has_branches": false, "provinces": []}
+  ],
+  "products": [
+    {
+      "product_id": "bmo_performance_chq", "institution_id": "bmo", "name": "BMO Performance Chequing", "category": "chequing",
+      "registered_types": ["non_registered"], "monthly_fee": 17.95, "fee_waiver_min_balance": 4000,
+      "rate_tiers": [{"min_balance": 0, "max_balance": null, "rate": 0.0}],
+      "source_url": "https://money.ca/banking/new-bank-account-promotions", "as_of": "2026-12-05",
+      "offers": [{
+        "offer_id": "bmo_chq_700_2027q1", "kind": "cash_bonus",
+        "summary": "Up to $700 cash for opening a new Performance or Premium chequing account between Oct 30, 2026 and Mar 4, 2027 and completing qualifying criteria.",
+        "cash_value": 700, "starts_on": "2026-10-30", "ends_on": "2027-03-04", "new_clients_only": true,
+        "conditions": [
+          {"kind": "new_client", "text": "New BMO chequing client"},
+          {"kind": "other", "text": "Complete BMO's qualifying criteria (e.g. recurring direct deposit / bill payments): confirm exact list on bmo.com"}
+        ],
+        "source_url": "https://money.ca/banking/chequing-accounts/best-chequing-account-canada", "as_of": "2026-12-05",
+        "verification_status": "aggregator_unverified",
+        "notes": "money.ca also advertises 'up to $1,100' total across BMO chequing + savings + Walmart+ steps. Model only the $700 chequing step until verified."
+      }]
+    },
+    {
+      "product_id": "bmo_savings_amplifier", "institution_id": "bmo", "name": "BMO Savings Amplifier", "category": "savings",
+      "registered_types": ["non_registered"], "monthly_fee": 0,
+      "rate_tiers": [{"min_balance": 0, "max_balance": null, "rate": 0.40}],
+      "source_url": "https://milesopedia.com/en/offers/bank-accounts/high-interest-savings-accounts-canada/", "as_of": "2026-12-05",
+      "offers": [{
+        "offer_id": "bmo_amp_510_120d", "kind": "promo_rate",
+        "summary": "5.10% total (0.40% regular + 4.70% promo) for the first 120 days on up to $1M, accounts opened online Dec 1, 2026 to Jan 3, 2027.",
+        "promo_rate": 5.10, "promo_days": 120, "max_promo_balance": 1000000,
+        "starts_on": "2026-12-01", "ends_on": "2027-01-03", "new_clients_only": true,
+        "conditions": [
+          {"kind": "linked_product", "product_id": "bmo_performance_chq", "text": "Open within 30 days of a qualifying primary BMO chequing account"},
+          {"kind": "online_only", "text": "Opened online"}
+        ],
+        "source_url": "https://milesopedia.com/en/offers/bank-accounts/high-interest-savings-accounts-canada/", "as_of": "2026-12-05",
+        "verification_status": "aggregator_unverified"
+      }]
+    },
+    {
+      "product_id": "rbc_day_to_day", "institution_id": "rbc", "name": "RBC Day to Day Banking", "category": "chequing",
+      "registered_types": ["non_registered"], "monthly_fee": 4.00, "unlimited_transactions": false,
+      "rate_tiers": [{"min_balance": 0, "max_balance": null, "rate": 0.0}],
+      "source_url": "https://www.ratehub.ca/blog/best-chequing-accounts-in-canada/", "as_of": "2026-12-05",
+      "notes": "monthly_fee 4.00 is a PLACEHOLDER: not confirmed in today's sources.",
+      "offers": [{
+        "offer_id": "rbc_dtd_150_feewaiver", "kind": "cash_bonus",
+        "summary": "No monthly fee for a year plus $150; qualifying criteria apply. Ends Dec 8, 2026.",
+        "cash_value": 150, "ends_on": "2026-12-08", "new_clients_only": true,
+        "conditions": [{"kind": "other", "text": "Qualifying criteria per RBC: confirm on rbc.com"}],
+        "source_url": "https://www.ratehub.ca/blog/best-chequing-accounts-in-canada/", "as_of": "2026-12-05",
+        "verification_status": "aggregator_unverified",
+        "notes": "Ends in 3 days from as_of: likely expired by the time MVP launches."
+      }]
+    },
+    {
+      "product_id": "scotia_momentumplus", "institution_id": "scotiabank", "name": "Scotiabank MomentumPLUS Savings", "category": "savings",
+      "registered_types": ["non_registered", "TFSA", "RRSP"], "monthly_fee": 0,
+      "rate_tiers": [{"min_balance": 0, "max_balance": null, "rate": 0.40}],
+      "source_url": "https://milesopedia.com/en/offers/bank-accounts/high-interest-savings-accounts-canada/", "as_of": "2026-12-05",
+      "notes": "Premium interest forfeited if you withdraw during the premium period.",
+      "offers": [{
+        "offer_id": "scotia_mplus_welcome", "kind": "promo_rate",
+        "summary": "Welcome/premium rate: one listing shows 4.65% for 90 days; another shows only small premium step-ups. Sources conflict.",
+        "promo_rate": 4.65, "promo_days": 90,
+        "new_clients_only": true,
+        "conditions": [{"kind": "other", "text": "No withdrawals during premium period"}],
+        "source_url": "https://milesopedia.com/en/offers/bank-accounts/high-interest-savings-accounts-canada/", "as_of": "2026-12-05",
+        "verification_status": "conflicting_sources"
+      }]
+    },
+    {
+      "product_id": "tangerine_savings", "institution_id": "tangerine", "name": "Tangerine Savings Account", "category": "savings",
+      "registered_types": ["non_registered", "TFSA", "RRSP"], "monthly_fee": 0,
+      "rate_tiers": [{"min_balance": 0, "max_balance": null, "rate": 0.30}],
+      "source_url": "https://milesopedia.com/en/offers/bank-accounts/high-interest-savings-accounts-canada/", "as_of": "2026-12-05",
+      "offers": [{
+        "offer_id": "tangerine_sav_450_153d", "kind": "promo_rate",
+        "summary": "4.50% for 153 days for new clients whose client number is created Jul 28, 2026 to Mar 31, 2027; open as primary holder within 60 days.",
+        "promo_rate": 4.50, "promo_days": 153, "max_promo_balance": 1000000,
+        "starts_on": "2026-07-28", "ends_on": "2027-03-31", "new_clients_only": true,
+        "conditions": [{"kind": "new_client", "text": "New Tangerine client"}],
+        "source_url": "https://milesopedia.com/en/offers/bank-accounts/high-interest-savings-accounts-canada/", "as_of": "2026-12-05",
+        "verification_status": "aggregator_unverified"
+      }]
+    },
+    {
+      "product_id": "tangerine_chq", "institution_id": "tangerine", "name": "Tangerine No-Fee Daily Chequing", "category": "chequing",
+      "registered_types": ["non_registered"], "monthly_fee": 0,
+      "rate_tiers": [{"min_balance": 0, "max_balance": null, "rate": 0.10}],
+      "source_url": "https://www.nerdwallet.com/ca/banking/best-chequing-account-offers", "as_of": "2026-12-05",
+      "notes": "'Up to 0.10%' interest and 'up to $250' bonus were listed earlier in 2026; no current bonus confirmed, so no offer is modelled.",
+      "offers": []
+    },
+    {
+      "product_id": "simplii_chq", "institution_id": "simplii", "name": "Simplii No Fee Chequing", "category": "chequing",
+      "registered_types": ["non_registered"], "monthly_fee": 0,
+      "rate_tiers": [{"min_balance": 0, "max_balance": null, "rate": 0.01}],
+      "source_url": "https://www.nerdwallet.com/ca/banking/best-no-fee-chequing-accounts", "as_of": "2026-12-05",
+      "offers": [{
+        "offer_id": "simplii_chq_350_2027", "kind": "cash_bonus",
+        "summary": "$350 for new clients opening a No Fee Chequing Account with an eligible deposit of $100+ for 4 straight months. Oct 1, 2026 to Jan 31, 2027.",
+        "cash_value": 350, "starts_on": "2026-10-01", "ends_on": "2027-01-31", "new_clients_only": true,
+        "conditions": [
+          {"kind": "new_client", "text": "New client"},
+          {"kind": "direct_deposit", "amount": 100, "months": 4, "text": "Eligible deposit of at least $100 for 4 consecutive months"}
+        ],
+        "source_url": "https://money.ca/banking/new-bank-account-promotions", "as_of": "2026-12-05",
+        "verification_status": "aggregator_unverified",
+        "notes": "The source listing did not name the bank next to this offer in the snippet; matched to Simplii by account name. Verify."
+      }]
+    },
+    {
+      "product_id": "simplii_hisa", "institution_id": "simplii", "name": "Simplii High Interest Savings", "category": "savings",
+      "registered_types": ["non_registered", "TFSA", "RRSP"], "monthly_fee": 0,
+      "rate_tiers": [{"min_balance": 0, "max_balance": null, "rate": 0.30}],
+      "source_url": "https://milesopedia.com/en/offers/bank-accounts/high-interest-savings-accounts-canada/", "as_of": "2026-12-05",
+      "notes": "Regular rate is tiered 0.30%-1.00% by balance; tiers not published in source, so lowest tier used.",
+      "offers": [{
+        "offer_id": "simplii_hisa_500_5m", "kind": "promo_rate",
+        "summary": "5.00% for 5 months on balances up to $100,000; valid through Jan 31, 2027.",
+        "promo_rate": 5.00, "promo_days": 152, "max_promo_balance": 100000,
+        "ends_on": "2027-01-31", "new_clients_only": true,
+        "conditions": [{"kind": "new_client", "text": "First Simplii HISA"}],
+        "source_url": "https://milesopedia.com/en/offers/bank-accounts/high-interest-savings-accounts-canada/", "as_of": "2026-12-05",
+        "verification_status": "conflicting_sources",
+        "notes": "Other listings in 2026 showed 4.60% for 5 months. Verify current terms."
+      }]
+    },
+    {
+      "product_id": "cibc_eadvantage", "institution_id": "cibc", "name": "CIBC eAdvantage Savings", "category": "savings",
+      "registered_types": ["non_registered"], "monthly_fee": 0,
+      "rate_tiers": [{"min_balance": 0, "max_balance": null, "rate": 0.30}],
+      "source_url": "https://milesopedia.com/en/offers/bank-accounts/high-interest-savings-accounts-canada/", "as_of": "2026-12-05",
+      "notes": "Regular rate 0.30%-0.60% by balance.",
+      "offers": [{
+        "offer_id": "cibc_eadv_500_3m", "kind": "promo_rate",
+        "summary": "5.00% for 3 months (per CIBC's page as reported); end date not shown.",
+        "promo_rate": 5.00, "promo_days": 91, "new_clients_only": true, "conditions": [],
+        "source_url": "https://milesopedia.com/en/offers/bank-accounts/high-interest-savings-accounts-canada/", "as_of": "2026-12-05",
+        "verification_status": "aggregator_unverified"
+      }]
+    },
+    {
+      "product_id": "nb_newcomer_chq", "institution_id": "national_bank", "name": "National Bank Chequing Account for Newcomers", "category": "chequing",
+      "registered_types": ["non_registered"], "monthly_fee": 0,
+      "eligibility": {"newcomers_only": true},
+      "rate_tiers": [{"min_balance": 0, "max_balance": null, "rate": 0.0}],
+      "source_url": "https://www.ratehub.ca/chequing-accounts/accounts/hsbc", "as_of": "2026-12-05",
+      "notes": "$0 monthly fee for up to 3 years for newcomers.",
+      "offers": []
+    },
+    {
+      "product_id": "eq_personal", "institution_id": "eq_bank", "name": "EQ Bank Personal Account", "category": "hybrid",
+      "registered_types": ["non_registered"], "monthly_fee": 0,
+      "rate_tiers": [{"min_balance": 0, "max_balance": null, "rate": 1.00}],
+      "conditional_rate": 2.75,
+      "rate_conditions": [{"kind": "direct_deposit", "text": "Direct deposit your pay"}],
+      "usd_available": true,
+      "source_url": "https://ratehub.ca/chequing-accounts/best-chequing-accounts", "as_of": "2026-12-05",
+      "notes": "CONFLICT: Ratehub shows 1.00% + 1.75% with payroll direct deposit (2.75%); Milesopedia shows 1.50% base, up to 3.00% with $2,000+/month direct deposit. Verify.",
+      "offers": []
+    },
+    {
+      "product_id": "oaken_savings", "institution_id": "oaken", "name": "Oaken Financial Savings Account", "category": "savings",
+      "registered_types": ["non_registered"], "monthly_fee": 0,
+      "rate_tiers": [{"min_balance": 0, "max_balance": null, "rate": 2.80}],
+      "source_url": "https://www.ratehub.ca/savings-accounts/accounts/senior/steinbach-credit-union", "as_of": "2026-12-05",
+      "offers": []
+    },
+    {
+      "product_id": "neo_savings", "institution_id": "neo", "name": "Neo Savings Account", "category": "savings",
+      "registered_types": ["non_registered"], "monthly_fee": 0,
+      "eligibility": {"min_age": 13},
+      "rate_tiers": [{"min_balance": 0, "max_balance": null, "rate": 2.25}],
+      "membership_options": [
+        {"name": "Essentials", "monthly_fee": 0, "rate": 2.25},
+        {"name": "Start", "monthly_fee": 4.99, "rate": 2.50},
+        {"name": "Build", "monthly_fee": 9.99, "rate": 2.75},
+        {"name": "Grow", "monthly_fee": 14.99, "rate": 3.00}
+      ],
+      "source_url": "https://milesopedia.com/en/offers/bank-accounts/high-interest-savings-accounts-canada/", "as_of": "2026-12-05",
+      "offers": [{
+        "offer_id": "neo_80_finder", "kind": "cash_bonus",
+        "summary": "$80 via Finder for first-time customers opening Neo Chequing or Savings and depositing $50+ within 30 days; keep active until Feb 15, 2027. Ends Dec 30, 2026.",
+        "cash_value": 80, "ends_on": "2026-12-30", "new_clients_only": true,
+        "conditions": [{"kind": "min_deposit", "amount": 50, "days": 30, "text": "Deposit at least $50 within 30 days"}],
+        "source_url": "https://www.finder.com/ca/best-savings-accounts", "as_of": "2026-12-05",
+        "verification_status": "aggregator_unverified",
+        "notes": "Referral-channel offer (via Finder). If FinFinder uses affiliate links, its own offer may differ."
+      }]
+    },
+    {
+      "product_id": "koho_account", "institution_id": "koho", "name": "KOHO Spending and Savings", "category": "hybrid",
+      "registered_types": ["non_registered"], "monthly_fee": 0,
+      "rate_tiers": [{"min_balance": 0, "max_balance": null, "rate": 2.00}],
+      "membership_options": [
+        {"name": "Core", "monthly_fee": 0, "rate": 2.00},
+        {"name": "Essential", "monthly_fee": 0, "rate": 2.00, "condition": "direct deposit or $1,000 added monthly"},
+        {"name": "Extra", "monthly_fee": 12.00, "rate": 2.50},
+        {"name": "Everything", "monthly_fee": 14.75, "rate": 3.50, "condition": "$14.75 if billed yearly, $22 billed monthly"}
+      ],
+      "free_etransfers": false,
+      "source_url": "https://milesopedia.com/en/offers/bank-accounts/high-interest-savings-accounts-canada/", "as_of": "2026-12-05",
+      "offers": []
+    },
+    {
+      "product_id": "ws_cash", "institution_id": "wealthsimple", "name": "Wealthsimple Chequing / Save", "category": "hybrid",
+      "registered_types": ["non_registered"], "monthly_fee": 0,
+      "rate_tiers": [{"min_balance": 0, "max_balance": null, "rate": 1.75}],
+      "source_url": "https://www.ratehub.ca/savings-accounts/accounts/senior/steinbach-credit-union", "as_of": "2026-12-05",
+      "notes": "CONFLICT: Ratehub lists 1.75%-2.25% (tier by client assets); Milesopedia lists 2.5% flat for 'Wealthsimple Save'. Lowest used until verified.",
+      "offers": [{
+        "offer_id": "ws_cash_25", "kind": "cash_bonus",
+        "summary": "$25 for new clients who fund an account (referral / partner link).",
+        "cash_value": 25, "new_clients_only": true,
+        "conditions": [{"kind": "min_deposit", "amount": 1, "days": 30, "text": "Fund with at least $1 within 30 days; funds held 180 days per one partner's terms"}],
+        "source_url": "https://milesopedia.com/en/offers/bank-accounts/high-interest-savings-accounts-canada/", "as_of": "2026-12-05",
+        "verification_status": "aggregator_unverified"
+      }]
+    },
+    {
+      "product_id": "ws_selfdirected", "institution_id": "wealthsimple_invest", "name": "Wealthsimple Self-Directed Investing", "category": "brokerage",
+      "registered_types": ["non_registered", "TFSA", "RRSP", "FHSA", "RESP"], "monthly_fee": 0, "commission_stock_etf": 0,
+      "source_url": "https://www.finlywealth.com/brokers", "as_of": "2026-12-05",
+      "offers": []
+    },
+    {
+      "product_id": "questrade_sdi", "institution_id": "questrade", "name": "Questrade Self-Directed Investing", "category": "brokerage",
+      "registered_types": ["non_registered", "TFSA", "RRSP", "FHSA", "RESP"], "monthly_fee": 0, "commission_stock_etf": 0, "usd_available": true,
+      "source_url": "https://www.finlywealth.com/brokers", "as_of": "2026-12-05",
+      "offers": [{
+        "offer_id": "questrade_50_partner", "kind": "cash_bonus",
+        "summary": "$50 cash back with a $250 minimum deposit via a partner link (amount varies by channel; Finder had $125 earlier in 2026).",
+        "cash_value": 50, "new_clients_only": true,
+        "conditions": [{"kind": "min_deposit", "amount": 250, "text": "Deposit at least $250"}],
+        "source_url": "https://money.ca/investing/best-brokerage-account-promotions-canada", "as_of": "2026-12-05",
+        "verification_status": "aggregator_unverified"
+      }]
+    },
+    {
+      "product_id": "qtrade_di", "institution_id": "qtrade", "name": "Qtrade Direct Investing", "category": "brokerage",
+      "registered_types": ["non_registered", "TFSA", "RRSP", "FHSA", "RESP"], "monthly_fee": 0, "commission_stock_etf": 0,
+      "source_url": "https://milliondollarjourney.com/ask-the-readers-favorite-discount-brokerage.htm", "as_of": "2026-12-05",
+      "offers": [{
+        "offer_id": "qtrade_5pct_2027", "kind": "cashback_pct",
+        "summary": "$100 + 5% cash back (up to $5,000) on deposits/transfers of at least $1,000 within 60 days; new clients opening by Jan 5, 2027.",
+        "cash_value": 100, "cashback_pct": 5.0, "cashback_cap": 5000,
+        "ends_on": "2027-01-05", "new_clients_only": true,
+        "conditions": [
+          {"kind": "min_deposit", "amount": 1000, "days": 60, "text": "Deposit or transfer at least $1,000 within 60 days"},
+          {"kind": "hold_days", "text": "Keep the account funded until the reward is paid"}
+        ],
+        "source_url": "https://milliondollarjourney.com/ask-the-readers-favorite-discount-brokerage.htm", "as_of": "2026-12-05",
+        "verification_status": "aggregator_unverified",
+        "notes": "Cashback % likely tiered by deposit size; 5% is the headline. Verify the tier table before scoring large balances."
+      }]
+    },
+    {
+      "product_id": "td_easy_trade", "institution_id": "td_direct", "name": "TD Easy Trade / TD Direct Investing", "category": "brokerage",
+      "registered_types": ["non_registered", "TFSA", "RRSP", "FHSA"], "monthly_fee": 0,
+      "source_url": "https://money.ca/investing/best-brokerage-account-promotions-canada", "as_of": "2026-12-05",
+      "notes": "TD also runs a promo code CASHBACK for accounts opened by Apr 30, 2027 (td.com); terms not captured.",
+      "offers": [{
+        "offer_id": "td_transfer_rebate_150", "kind": "transfer_fee_rebate",
+        "summary": "Reimbursement of transfer-out fees up to $150 when moving from another brokerage (always-on).",
+        "cash_value": 150, "new_clients_only": false,
+        "conditions": [{"kind": "other", "text": "Transfer in from another brokerage"}],
+        "source_url": "https://money.ca/investing/best-brokerage-account-promotions-canada", "as_of": "2026-12-05",
+        "verification_status": "aggregator_unverified",
+        "notes": "Not a gain: offsets a cost. Engine counts it only when client is transferring."
+      }]
+    }
+  ]
+}

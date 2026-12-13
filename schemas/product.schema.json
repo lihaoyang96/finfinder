@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "finfinder/product.schema.json",
+  "title": "OfferCatalog",
+  "description": "Shape of data/seed_offers.json: institutions, their products, and time-boxed offers.",
+  "type": "object",
+  "required": ["as_of", "institutions", "products"],
+  "properties": {
+    "as_of": {"type": "string", "format": "date"},
+    "institutions": {"type": "array", "items": {"$ref": "#/$defs/institution"}},
+    "products": {"type": "array", "items": {"$ref": "#/$defs/product"}}
+  },
+  "$defs": {
+    "institution": {
+      "type": "object",
+      "required": ["institution_id", "name", "type", "protection"],
+      "properties": {
+        "institution_id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+        "name": {"type": "string"},
+        "group": {"type": "string", "description": "Parent group for all_in_one bundling, e.g. cibc for Simplii."},
+        "type": {"type": "string", "enum": ["big6", "online_bank", "credit_union", "fintech", "brokerage", "trust_company"]},
+        "protection": {"type": "string", "enum": ["CDIC", "provincial", "CIPF", "CDIC_via_partner", "none"]},
+        "has_branches": {"type": "boolean", "default": false},
+        "provinces": {"type": "array", "items": {"type": "string"}, "description": "Empty = national."}
+      }
+    },
+    "rate_tier": {
+      "type": "object",
+      "required": ["min_balance", "rate"],
+      "properties": {
+        "min_balance": {"type": "number", "minimum": 0},
+        "max_balance": {"type": ["number", "null"]},
+        "rate": {"type": "number", "description": "Annual %, e.g. 2.25"}
+      }
+    },
+    "condition": {
+      "type": "object",
+      "required": ["kind"],
+      "properties": {
+        "kind": {"type": "string", "enum": ["direct_deposit", "min_deposit", "min_balance", "hold_days", "linked_product", "transactions", "new_client", "online_only", "membership", "other"]},
+        "amount": {"type": ["number", "null"]},
+        "months": {"type": ["integer", "null"]},
+        "days": {"type": ["integer", "null"]},
+        "product_id": {"type": ["string", "null"]},
+        "text": {"type": "string"}
+      }
+    },
+    "offer": {
+      "type": "object",
+      "required": ["offer_id", "kind", "source_url", "as_of", "verification_status"],
+      "properties": {
+        "offer_id": {"type": "string"},
+        "kind": {"type": "string", "enum": ["promo_rate", "cash_bonus", "fee_waiver", "cashback_pct", "gift", "transfer_fee_rebate"]},
+        "summary": {"type": "string"},
+        "promo_rate": {"type": ["number", "null"], "description": "Total annual % during promo (regular + bonus)."},
+        "promo_days": {"type": ["integer", "null"]},
+        "max_promo_balance": {"type": ["number", "null"]},
+        "cash_value": {"type": ["number", "null"], "description": "CAD value of bonus / gift / waiver."},
+        "cashback_pct": {"type": ["number", "null"]},
+        "cashback_cap": {"type": ["number", "null"]},
+        "starts_on": {"type": ["string", "null"], "format": "date"},
+        "ends_on": {"type": ["string", "null"], "format": "date"},
+        "new_clients_only": {"type": "boolean", "default": true},
+        "conditions": {"type": "array", "items": {"$ref": "#/$defs/condition"}},
+        "source_url": {"type": "string"},
+        "as_of": {"type": "string", "format": "date"},
+        "verification_status": {"type": "string", "enum": ["verified_bank_site", "aggregator_unverified", "conflicting_sources", "expired"]},
+        "notes": {"type": "string"}
+      }
+    },
+    "product": {
+      "type": "object",
+      "required": ["product_id", "institution_id", "name", "category", "monthly_fee"],
+      "properties": {
+        "product_id": {"type": "string"},
+        "institution_id": {"type": "string"},
+        "name": {"type": "string"},
+        "category": {"type": "string", "enum": ["chequing", "savings", "hybrid", "brokerage", "robo", "gic"]},
+        "registered_types": {"type": "array", "items": {"type": "string", "enum": ["non_registered", "TFSA", "RRSP", "FHSA", "RESP", "RRIF"]}},
+        "monthly_fee": {"type": "number", "minimum": 0},
+        "fee_waiver_min_balance": {"type": ["number", "null"]},
+        "membership_options": {"type": "array", "items": {"type": "object"}, "description": "Fintech plans: name, monthly_fee, rate."},
+        "rate_tiers": {"type": "array", "items": {"$ref": "#/$defs/rate_tier"}},
+        "rate_conditions": {"type": "array", "items": {"$ref": "#/$defs/condition"}, "description": "Conditions for the top ongoing rate (e.g. direct deposit)."},
+        "conditional_rate": {"type": ["number", "null"], "description": "Ongoing rate when rate_conditions are met."},
+        "unlimited_transactions": {"type": "boolean", "default": true},
+        "free_etransfers": {"type": "boolean", "default": true},
+        "usd_available": {"type": "boolean", "default": false},
+        "commission_stock_etf": {"type": ["number", "null"]},
+        "eligibility": {
+          "type": "object",
+          "properties": {
+            "students_only": {"type": "boolean"},
+            "newcomers_only": {"type": "boolean"},
+            "min_age": {"type": "integer"},
+            "excluded_provinces": {"type": "array", "items": {"type": "string"}}
+          }
+        },
+        "offers": {"type": "array", "items": {"$ref": "#/$defs/offer"}},
+        "source_url": {"type": "string"},
+        "as_of": {"type": "string", "format": "date"},
+        "notes": {"type": "string"}
+      }
+    }
+  }
+}
