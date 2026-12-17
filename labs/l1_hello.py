@@ -41,40 +41,58 @@ PRICE_OUTPUT_PER_M = 0.50
 def ask(client: anthropic.Anthropic, question: str):
     """Send `question` as a single user message and return the full response object.
 
-    TODO(you):
-      - call client.messages.create(...) with model, max_tokens and messages
-      - messages is a list of {"role": ..., "content": ...} dicts
-      - pick a max_tokens value and write a comment on why you chose it
     """
-    raise NotImplementedError
+    return client.messages.create(
+        model=MODEL,
+        # Upper limit on OUTPUT tokens. The model also "thinks" before answering on
+        # current models, and thinking counts toward this, so leave generous room.
+        # If the limit is hit, stop_reason will be "max_tokens" and the text is cut off.
+        max_tokens=20,
+        messages=[{"role": "user", "content": question}],
+    )
 
 
 def reply_text(response) -> str:
     """Return only the text of the reply.
 
-    TODO(you):
-      - response.content is a LIST of blocks, not a string. Each block has a .type.
-      - keep only the blocks whose type is "text" and join their .text
-      - question for your journal: what other block types could appear, and when?
+    response.content is a LIST of blocks. Besides "text" you can see "thinking"
+    (the model's reasoning) and "tool_use" (when tools are given, see L4).
     """
-    raise NotImplementedError
+    return "".join(block.text for block in response.content if block.type == "text")
 
 
 def cost_usd(response) -> float:
     """Return what this call cost in USD, using response.usage and the prices above.
 
-    TODO(you): find the token counts on response.usage and apply the prices.
+    Output tokens include any thinking tokens, so they are billed too.
     """
-    raise NotImplementedError
+    u = response.usage
+    return (u.input_tokens * PRICE_INPUT_PER_M + u.output_tokens * PRICE_OUTPUT_PER_M) / 1_000_000
 
 
 def main():
     client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY from the environment
     question = "In two sentences: what is a high-interest savings account in Canada?"
 
-    # TODO(you): call ask(), then print the five things listed under "Done when".
-    # Tip: also try print(response) once, to see the whole object.
-    raise NotImplementedError
+    try:
+        response = ask(client, question)
+    except anthropic.AuthenticationError:
+        print("Invalid or missing API key: check ANTHROPIC_API_KEY in .env")
+        return
+    except anthropic.NotFoundError:
+        print(f"Unknown model: {MODEL}")
+        return
+    except anthropic.APIConnectionError:
+        print("Network error: could not reach the API")
+        return
+
+    print("Reply:      ", reply_text(response))
+    print("Stop reason:", response.stop_reason)  # "end_turn" = finished normally
+    print("Tokens:      input", response.usage.input_tokens, "| output", response.usage.output_tokens)
+    print(f"Cost:        ${cost_usd(response):.6f}")
+    print("Request id: ", response._request_id)  # quote this if you ever report a problem
+    # Uncomment to see the whole response object:
+    # print(response)
 
 
 if __name__ == "__main__":

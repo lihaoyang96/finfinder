@@ -58,6 +58,7 @@ Loop A builds hands-on skill; loop B builds the equally important skill of speci
 | L6 | Prompting FinFinder well | You lead | grounding, guardrails, thinking/effort |
 | L7 | Cost and speed | Pair | token counting, prompt caching, model choice |
 | L8 | Evaluating the agent | Pair | simulated users, automated checks, LLM-as-judge |
+| L9 | FinFinder as an MCP server | Pair | Model Context Protocol, reusable tools |
 | C2 | Own the data | You lead | data quality, JSON Schema |
 | C3 | Save sessions to the database | Pair | SQL, privacy |
 | C4 | Ship it *(optional)* | Pair | CI, secrets, deployment |
@@ -158,6 +159,20 @@ The core skill: how an LLM "does things".
 
 **Skills:** regression testing for LLM apps, simulated users, judging the judge.
 
+## L9. FinFinder as an MCP server (2 sessions) — *Pair*
+
+Prerequisite: L4. An MCP tool is a normal tool (name, description, input schema) plus a standard way for *other* AI apps to discover and call it.
+
+- [ ] **Concept loop:** read the MCP introduction at modelcontextprotocol.io. In your journal, explain in your own words: host vs. client vs. server; tools vs. resources vs. prompts; the stdio vs. HTTP transports.
+- [ ] **Build loop (A):** `pip install "mcp[cli]"`; create `src/finfinder/mcp_server.py` exposing two tools with the official Python SDK: `search_products(province, role, ...)` and `build_bundles(profile)`. They call the *same* `scoring.py` functions as the chat. No engine logic is duplicated.
+- [ ] **Inspect loop:** run the server under the MCP Inspector (`mcp dev`), call each tool by hand, and check the inputs and outputs look right.
+- [ ] **Connect loop:** register the server in Claude Desktop or Claude Code, then ask "I'm in Ontario with $20k saved and don't want to move money around; where should I open a savings account?" Watch Claude discover and call your tools.
+- [ ] **Compare loop (B):** spec a resource (e.g. `offers://live`, the current offer list with "as of" dates) and let Claude build it; you review.
+- [ ] **Journal:** what changed between `tools.py` (in-process tools) and the MCP server? When would you choose each? What new risks appear when any AI app can call your tools (input validation, rate limits, stale data, disclaimers)?
+- [ ] *Stretch:* run the server over HTTP and call it from the Messages API's MCP connector instead of your own loop.
+
+**Skills:** MCP servers, designing tools for reuse across apps, the trade-offs of exposing your logic to other agents.
+
 ## C2. Own the data (1–2 sessions) — *You lead*
 
 - [ ] Verify 5 offers in `data/seed_offers.json` on the banks' own sites; fix the RBC placeholder fee; update `verification_status`.
@@ -190,6 +205,7 @@ The core skill: how an LLM "does things".
 | L6 Prompting | | | |
 | L7 Cost and speed | | | |
 | L8 Evals | | | |
+| L9 MCP server | | | |
 | C2 Data | | | |
 | C3 Storage | | | |
 | C4 Ship | | | |
