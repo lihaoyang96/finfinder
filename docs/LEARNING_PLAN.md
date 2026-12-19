@@ -2,6 +2,10 @@
 
 Goal: you understand and own every part of FinFinder, with a focus on **how to wire an LLM into an application**: API calls, prompting, streaming, tool use, structured output, cost, and evaluation. Claude acts as a tutor and pair programmer, not the main author.
 
+Two tracks run side by side:
+- **Build track** (L-labs, C-steps): hands-on code. You learn how agents actually work.
+- **Strategy track** (S-modules, [below](#strategy-track-product-and-leadership)): what that means for product design and for leading a team's AI roadmap. Each module pairs with a lab and ends in a reusable artifact for your team.
+
 ## The pair cycle (default for every step)
 
 Every step is broken into small **loops** of 30–60 minutes. Each loop has a clear "done" check. Two kinds of loop alternate (ping-pong pairing):
@@ -59,6 +63,7 @@ Loop A builds hands-on skill; loop B builds the equally important skill of speci
 | L7 | Cost and speed | Pair | token counting, prompt caching, model choice |
 | L8 | Evaluating the agent | Pair | simulated users, automated checks, LLM-as-judge |
 | L9 | FinFinder as an MCP server | Pair | Model Context Protocol, reusable tools |
+| L10 | Weekly offer refresh agent | Pair | web search/fetch tools, extraction, human-in-the-loop |
 | C2 | Own the data | You lead | data quality, JSON Schema |
 | C3 | Save sessions to the database | Pair | SQL, privacy |
 | C4 | Ship it *(optional)* | Pair | CI, secrets, deployment |
@@ -173,6 +178,20 @@ Prerequisite: L4. An MCP tool is a normal tool (name, description, input schema)
 
 **Skills:** MCP servers, designing tools for reuse across apps, the trade-offs of exposing your logic to other agents.
 
+## L10. Weekly offer refresh agent (2–3 sessions) — *Pair*
+
+Prerequisites: L4 (tool use) and L5 (structured outputs). Implements `DESIGN.md` §7 Phase 2. Design decision: live web data feeds the **catalog**, never the chat directly. Cost then scales with refresh frequency (~17 banks × ~2 searches ≈ $0.34/week + tokens), not with the number of users, and a human approves every change.
+
+- [ ] **Explore loop:** in `labs/l10_search.py`, ask Haiku for one bank's current HISA rate with the server-side web search tool (`allowed_domains` = that bank's site, `max_uses` capped). Inspect the new block types (`server_tool_use`, `web_search_tool_result`), the `citations` on text blocks, and `usage.server_tool_use.web_search_requests`. Handle search errors, which arrive inside a 200 response.
+- [ ] **Extract loop (A):** for one product, get a structured `OfferUpdate` (rate, promo rate/days, conditions, end date, source URL, as-of date) using structured outputs from L5. Compare search vs. fetching the product's known `source_url` directly (web fetch tool): which is more reliable?
+- [ ] **Diff loop (A):** `scripts/refresh_offers.py` compares extracted values with `data/seed_offers.json` and writes a review file (`data/pending_changes.json`): field, old value, new value, cited URL.
+- [ ] **Approve loop (B):** you spec a small approval step (CLI or Streamlit page: approve / reject each change); Claude builds it; approved changes update the seed with `verification_status` and `as_of`, then `init_db.py` rebuilds the DB.
+- [ ] **Guardrails:** reject a change when the cited URL isn't the bank's own domain, when a rate moves by more than a set amount, or when fields are missing. Log cost per run.
+- [ ] *Stretch:* run it on a schedule (Windows Task Scheduler or a GitHub Action) and get a summary of pending changes.
+- [ ] **Journal:** what did the model get wrong when reading bank pages? Which checks caught it?
+
+**Skills:** server-side tools, citations, extraction pipelines, human-in-the-loop design, cost control.
+
 ## C2. Own the data (1–2 sessions) — *You lead*
 
 - [ ] Verify 5 offers in `data/seed_offers.json` on the banks' own sites; fix the RBC placeholder fee; update `verification_status`.
@@ -191,6 +210,24 @@ Prerequisite: L4. An MCP tool is a normal tool (name, description, input schema)
 
 ---
 
+## Strategy track: product and leadership
+
+For each module: read/discuss with Claude after the paired lab, then write the artifact in `docs/strategy/` (one page each, in your words, about **your team's** work, not FinFinder). FinFinder is the case study; the artifacts are what you take to work.
+
+| # | Module | Pairs with | Key questions | Artifact for your team |
+|---|---|---|---|---|
+| S1 | **From ML to LLMs** | L1–L2 | What transfers from classical ML (validation, data quality, monitoring) and what's new (no training, prompts as code, non-determinism, per-call cost, silent failures)? | "ML vs. LLM: what changes for our team" one-pager |
+| S2 | **The autonomy spectrum** | L4 | Single call → fixed workflow → agent: when is each right? Test: task complexity, value, model capability, cost of an error. Build vs. buy: own loop, SDK tool runner, managed agents, off-the-shelf products. | Your team's top 5–8 AI use cases placed on the spectrum, with a reason each |
+| S3 | **Designing for trust** | L5–L6, L10 | Where must the system be deterministic ("the LLM talks, the engine decides")? Where does a human approve? Guardrails in code vs. in prompts; grounding and citations; privacy and regulation; how the UI shows confidence and sources. | Risk and guardrail checklist for AI projects |
+| S4 | **Unit economics** | L7, L10 | What does cost multiply by (users, turns, documents, refreshes)? Model tiering, caching, batch vs. live, latency budgets. | Cost model for one real use case (spreadsheet) |
+| S5 | **Evals as the product spec** | L8 | How do you define "good" before building? Eval sets as acceptance criteria; LLM-as-judge and how to trust it; regression gates for prompt changes; monitoring in production. | Eval plan template your team fills in per project |
+| S6 | **Integration and platform** | L9 | Which internal systems should become shared tools (MCP)? Who owns them? Security, permissions and auditing when agents can act. | Integration map: systems → tools → which agents use them |
+| S7 | **Team workflow and roadmap** | after L10 | How AI coding tools change the team's way of working (specs, pairing cycles, review norms); skills to build or hire; crawl/walk/run phasing; how to measure impact (time saved, quality, adoption) instead of demos. | Team AI roadmap one-pager (next 2–3 quarters) |
+
+**Product design thread (throughout):** treat FinFinder as a real product and note decisions in the learning log: who the user is (personas), the job to be done, what the conversation should feel like, which trust signals the UI shows (sources, "as of" dates, disclaimers), and what you would measure after launch.
+
+---
+
 ## Progress log
 
 | Step | Started | Done | Note |
@@ -206,6 +243,14 @@ Prerequisite: L4. An MCP tool is a normal tool (name, description, input schema)
 | L7 Cost and speed | | | |
 | L8 Evals | | | |
 | L9 MCP server | | | |
+| L10 Offer refresh | | | |
+| S1 ML to LLMs | | | |
+| S2 Autonomy spectrum | | | |
+| S3 Designing for trust | | | |
+| S4 Unit economics | | | |
+| S5 Evals as spec | | | |
+| S6 Integration | | | |
+| S7 Team roadmap | | | |
 | C2 Data | | | |
 | C3 Storage | | | |
 | C4 Ship | | | |
