@@ -40,14 +40,13 @@ PRICE_OUTPUT_PER_M = 0.50
 # --- your code -----------------------------------------------------------------
 def ask(client: anthropic.Anthropic, question: str):
     """Send `question` as a single user message and return the full response object.
-
     """
     return client.messages.create(
         model=MODEL,
         # Upper limit on OUTPUT tokens. The model also "thinks" before answering on
         # current models, and thinking counts toward this, so leave generous room.
         # If the limit is hit, stop_reason will be "max_tokens" and the text is cut off.
-        max_tokens=20,
+        max_tokens=1000,
         messages=[{"role": "user", "content": question}],
     )
 
@@ -72,7 +71,7 @@ def cost_usd(response) -> float:
 
 def main():
     client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY from the environment
-    question = "In two sentences: what is a high-interest savings account in Canada?"
+    question = "In two sentences: what is a high-interest savings account in Canada? AND list all rates available in Canada, indicate which bank does not have CDIC"
 
     try:
         response = ask(client, question)
@@ -85,9 +84,11 @@ def main():
     except anthropic.APIConnectionError:
         print("Network error: could not reach the API")
         return
-
+    if response.stop_reason == "max_tokens":
+        print("Need add more tokens")
+    else:
+        print("stop reason", response.stop_reason)
     print("Reply:      ", reply_text(response))
-    print("Stop reason:", response.stop_reason)  # "end_turn" = finished normally
     print("Tokens:      input", response.usage.input_tokens, "| output", response.usage.output_tokens)
     print(f"Cost:        ${cost_usd(response):.6f}")
     print("Request id: ", response._request_id)  # quote this if you ever report a problem
